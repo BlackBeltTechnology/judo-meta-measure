@@ -115,9 +115,9 @@ mvn clean install -P update-category-versions -f site/pom.xml
 - **Epsilon Runtime 2.8.0** — EVL model validation
 - **MWE2 2.13.0** — code generation workflow (EcoreGenerator → Helpers → Builders → RuntimeModel)
 - **OSGi 7.0.0** — bundle tracking and service registration
-- **Lombok 1.18.34** — annotation processing, non-Eclipse modules only (Tycho incompatible)
+- **Lombok 1.18.48** — annotation processing, non-Eclipse modules only (Tycho incompatible)
 - **JUnit 5.9.1**; **Pax Exam 4.13.5** + **Karaf 4.4.7** for OSGi integration tests
-- **JaCoCo 0.8.12** coverage, **SonarQube** via sonar-maven-plugin 3.9.1
+- **JaCoCo 0.8.16** coverage, **SonarQube** via sonar-maven-plugin 3.9.1
 - **Flatten Maven Plugin 1.3.0** resolves the CI-friendly `${revision}`
 - Maven 3.9.4+ with wrapper (`mvnw`); `.mvn/extensions.xml` adds the file and webdav wagons
 
