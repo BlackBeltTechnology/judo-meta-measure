@@ -63,7 +63,7 @@ order — `model` produces the artifact every other module consumes.
 | `model` | `…measure.model`, `eclipse-plugin` | The metamodel and everything derived from it: `model/model/measure.ecore` + `.genmodel`, the MWE2 workflow that regenerates `src-gen/`, the EVL validation scripts, and the hand-written runtime (`MeasureUtils`, `MeasureEpsilonValidator`, `MeasureValidator`/`MeasureConstraints` and the Zeta rule classes, plus the Eclipse `Activator`). Every other reactor module consumes or repackages this one. |
 | `model-test` | `…measure.model.test`, `jar` | JUnit 5 proof that the runtime behaves: model resource creation (`MeasureExecutionContextTest`), XMI id uniqueness (`MeasureUtilsTest`), and EVL constraint execution (`MeasureValidationTest`). Consumes `model` as a dependency, so it exercises the published API surface. |
 | `osgi` | `…measure.osgi`, `bundle` (Felix) | Repackages `model` for non-Eclipse OSGi containers, exporting the `hu.blackbelt.judo.meta.measure.*` packages and shipping `MeasureModelBundleTracker`, which discovers measure models advertised by the `Measure-Models` manifest header and registers them as OSGi services. |
-| `osgi-itest` | `…measure.osgi.itest`, `jar` | Pax Exam 4.13.5 integration tests that boot an Apache Karaf 4.4.7 container and assert the bundle really resolves and validates there (`MeasureModelLoadITest`) — the check unit tests structurally cannot make. |
+| `osgi-itest` | `…measure.osgi.itest`, `jar` | Pax Exam 4.13.5 integration tests that boot an Apache Karaf 4.5.1 container and assert the bundle really resolves and validates there (`MeasureModelLoadITest`) — the check unit tests structurally cannot make. |
 | `feature` | `…measure.feature`, `eclipse-feature` | Installable Eclipse feature grouping the plugin so the metamodel can be consumed from an IDE workspace. Descriptor-only module, no sources. |
 | `site` | `…measure.site`, `eclipse-repository` | Builds the P2 update site published for "Install New Software" and consumed as a P2 repository by downstream Tycho builds. Its category P2 URLs carry hardcoded versions (see `update-category-versions`). |
 
@@ -116,7 +116,7 @@ mvn clean install -P update-category-versions -f site/pom.xml
 - **MWE2 2.13.0** — code generation workflow (EcoreGenerator → Helpers → Builders → RuntimeModel)
 - **OSGi 7.0.0** — bundle tracking and service registration
 - **Lombok 1.18.48** — annotation processing, non-Eclipse modules only (Tycho incompatible)
-- **JUnit 5.9.1**; **Pax Exam 4.13.5** + **Karaf 4.4.7** for OSGi integration tests
+- **JUnit 5.9.1**; **Pax Exam 4.13.5** + **Karaf 4.5.1** for OSGi integration tests
 - **JaCoCo 0.8.16** coverage, **SonarQube** via sonar-maven-plugin 3.9.1
 - **Flatten Maven Plugin 1.3.0** resolves the CI-friendly `${revision}`
 - Maven 3.9.4+ with wrapper (`mvnw`); `.mvn/extensions.xml` adds the file and webdav wagons
